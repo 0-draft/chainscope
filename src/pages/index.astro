@@ -1,11 +1,179 @@
 ---
-import Deck from "../components/Deck.tsx";
-import FullscreenLayout from "../layouts/FullscreenLayout.astro";
+import "@fontsource-variable/overpass";
+import "@fontsource-variable/overpass-mono";
+import { points } from "../data/route";
+import "../styles/site.css";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const title = "chainscope: how a software package gets tampered with on the way to you";
+const description =
+  "Six points between a developer and your machine, and a real attack at each one: xz, Shai-Hulud, SolarWinds, LiteLLM, tj-actions and pgserve.";
+const day = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 ---
 
-<FullscreenLayout
-  title="chainscope · the supply chain, in six surfaces"
-  description="A spacebar-driven visual explainer for software supply chain security. Six stages, six real incidents, six defenses."
->
-  <Deck client:load />
-</FullscreenLayout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href="https://0-draft.github.io/chainscope/" />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <meta name="theme-color" content="#ffffff" />
+  </head>
+  <body>
+    <a class="skip" href="#source">Skip to the first case</a>
+    <header class="top">
+      <p class="name">chainscope</p>
+      <h1>How a software package gets tampered with on the way to you</h1>
+      <p class="lede">
+        A package passes six points between the person who writes it and the machine that runs it.
+        Each one has been attacked. At every point below, the package looked fine to whoever was
+        checking.
+      </p>
+    </header>
+
+    <main>
+      <nav class="route" aria-label="The six points">
+        <ol>
+          {
+            points.map((p) => (
+              <li>
+                <a href={`#${p.id}`}>
+                  <span class="mark" aria-hidden="true">
+                    {p.letter}
+                  </span>
+                  <span class="route-name">{p.name}</span>
+                  <span class="route-case">
+                    <strong>{p.incident}</strong>, {p.date.slice(0, 4)}
+                  </span>
+                  <span class="route-short">{p.short}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+
+      {
+        points.map((p) => (
+          <article id={p.id} aria-labelledby={`${p.id}-h`}>
+            <header class="point">
+              <span class="mark" aria-hidden="true">
+                {p.letter}
+              </span>
+              <h2 id={`${p.id}-h`}>{p.name}</h2>
+              <p>{p.job}</p>
+            </header>
+
+            <div class="sheet">
+              <dl class="boxes">
+                <div class="b-case">
+                  <dt>Case</dt>
+                  <dd>{p.incident}</dd>
+                </div>
+                <div class="b-date">
+                  <dt>Made public</dt>
+                  <dd>
+                    <time datetime={p.date}>{day(p.date)}</time>
+                  </dd>
+                </div>
+                <div class="b-hand">
+                  <dt>In whose hands</dt>
+                  <dd>{p.handler}</dd>
+                </div>
+                <div class="b-ok">
+                  <dt>What it looked like</dt>
+                  <dd>{p.accepted}</dd>
+                </div>
+                <div class="b-miss">
+                  <dt>What was different</dt>
+                  <dd>{p.missed}</dd>
+                </div>
+              </dl>
+
+              <div class="story">
+                {p.story.map((s) => (
+                  <p>{s}</p>
+                ))}
+              </div>
+
+              <figure>
+                <figcaption>{p.exhibit.caption}</figcaption>
+                <pre tabindex="0">{p.exhibit.lines.join("\n")}</pre>
+                <p>{p.exhibit.note}</p>
+              </figure>
+
+              <section class="helps">
+                <h3>Would have helped</h3>
+                <ul>
+                  {p.helps.map((h) => (
+                    <li>{h}</li>
+                  ))}
+                </ul>
+              </section>
+              <section class="nots">
+                <h3>Would not have helped</h3>
+                <ul>
+                  {p.doesNot.map((h) => (
+                    <li>{h}</li>
+                  ))}
+                </ul>
+              </section>
+
+              <p class="sources">
+                Sources:{" "}
+                {p.sources.map((s, i) => (
+                  <>
+                    {i > 0 && "; "}
+                    <a href={s.url}>{s.label}</a>
+                  </>
+                ))}
+              </p>
+            </div>
+          </article>
+        ))
+      }
+
+      <section class="start" aria-labelledby="start-h">
+        <h2 id="start-h">If you only do three things</h2>
+        <ol>
+          <li>
+            <strong>Pin what you install.</strong> Use a lockfile for packages and full commit
+            hashes for GitHub Actions. This covers <a href="#dependencies">B</a>,{" "}
+            <a href="#publish">D</a> and <a href="#resolve">E</a>.
+          </li>
+          <li>
+            <strong>Wait a few days before taking a new version</strong>, except for security fixes.
+            The bad releases at <a href="#publish">D</a> were gone within hours.
+          </li>
+          <li>
+            <strong>Keep credentials away from installs and builds.</strong> Four of the six attacks
+            went after tokens: <a href="#dependencies">B</a>, <a href="#publish">D</a>,{" "}
+            <a href="#resolve">E</a> and <a href="#install">F</a>.
+          </li>
+        </ol>
+        <p>
+          None of these would have stopped <a href="#source">xz</a> or{" "}
+          <a href="#build">SolarWinds</a>. Those take work by the people who package and build the
+          software.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        The “would have helped” lists are this site's reading of the reports, not theirs, unless a
+        report is named. Corrections are welcome on{" "}
+        <a href="https://github.com/0-draft/chainscope">GitHub</a>.
+      </p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,452 @@
+:root {
+  --ink: #12222d;
+  --soft: #4c5d68;
+  --line: #12222d;
+  --hair: #b9c4cb;
+  --route: #0b6e8a;
+  --bad: #c22a0d;
+  --tint: #eef4f6;
+  --sans: "Overpass Variable", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Overpass Mono Variable", ui-monospace, Menlo, monospace;
+  --gut: clamp(1rem, 4vw, 3rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 1rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 76rem;
+  padding: 0 var(--gut);
+  background: #fff;
+  color: var(--ink);
+  font: 400 1.0625rem / 1.6 var(--sans);
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ol,
+ul,
+figure,
+pre {
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: var(--route);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--bad);
+}
+
+:focus-visible {
+  outline: 3px solid var(--route);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: -99rem;
+}
+
+.skip:focus {
+  left: var(--gut);
+  top: 0.5rem;
+  background: #fff;
+}
+
+.top {
+  padding: 1.25rem 0 clamp(2rem, 5vw, 3.5rem);
+}
+
+.name {
+  font-weight: 700;
+  margin-bottom: clamp(1.5rem, 5vw, 3.5rem);
+}
+
+h1 {
+  max-width: 19ch;
+  font-size: clamp(2.1rem, 5.2vw, 3.9rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 58ch;
+  margin-top: 1.25rem;
+  font-size: 1.1875rem;
+}
+
+/* The route: one line, six points where something got in. */
+.route ol {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  list-style: none;
+}
+
+.route li {
+  position: relative;
+}
+
+.route li::before {
+  content: "";
+  position: absolute;
+  top: 1.2rem;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--route);
+}
+
+.route li:last-child::before {
+  right: calc(100% - 2.6rem);
+}
+
+.route a {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  padding-right: 1rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 5px solid var(--route);
+  border-radius: 50%;
+  background: #fff;
+  font-weight: 800;
+  line-height: 1;
+  padding-top: 0.12em;
+}
+
+.route a:hover .mark {
+  border-color: var(--bad);
+}
+
+.route-name {
+  margin-top: 0.7rem;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.route-case,
+.route-short {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.route-case {
+  overflow-wrap: anywhere;
+}
+
+.route-short {
+  color: var(--soft);
+}
+
+.route a:hover .route-name {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+article {
+  margin-top: clamp(4rem, 9vw, 7rem);
+}
+
+.point {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 0.9rem;
+  margin-bottom: 1.1rem;
+}
+
+.point h2,
+.start h2 {
+  font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+figure p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.point p {
+  grid-column: 2;
+  color: var(--soft);
+}
+
+/* One sheet per case. The boxes are sized by what goes in them. */
+.sheet {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  border: 2px solid var(--line);
+}
+
+.sheet > * {
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+
+.boxes {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  padding: 0;
+  border-bottom: 2px solid var(--line);
+}
+
+.boxes > div {
+  padding: 0.55rem 1.25rem 0.75rem;
+}
+
+.boxes dt {
+  color: var(--soft);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.boxes dd {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.b-case {
+  grid-column: span 5;
+}
+
+.b-date {
+  grid-column: span 3;
+}
+
+.b-hand {
+  grid-column: span 4;
+}
+
+.b-case dd {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.b-date,
+.b-hand,
+.b-miss {
+  border-left: 1px solid var(--line);
+}
+
+.b-ok,
+.b-miss {
+  grid-column: span 6;
+  border-top: 1px solid var(--line);
+}
+
+.b-miss dd {
+  color: var(--bad);
+}
+
+.story {
+  grid-column: span 7;
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+}
+
+figure {
+  grid-column: span 5;
+  min-width: 0;
+  background: var(--tint);
+}
+
+figcaption {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+pre {
+  margin: 0.8rem 0;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 500 0.875rem / 1.75 var(--mono);
+  font-variant-ligatures: none;
+}
+
+.helps,
+.nots {
+  grid-column: span 6;
+  border-top: 1px solid var(--line);
+}
+
+.nots {
+  border-left: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+
+.helps ul,
+.nots ul {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+  padding-left: 1.1rem;
+}
+
+li::marker {
+  color: var(--soft);
+}
+
+.sources {
+  grid-column: 1 / -1;
+  padding-block: 0.7rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+
+.start {
+  max-width: 62ch;
+  margin-top: clamp(4rem, 9vw, 7rem);
+}
+
+.start ol {
+  display: grid;
+  gap: 0.8rem;
+  margin: 1.1rem 0;
+  padding-left: 1.4rem;
+}
+
+footer {
+  max-width: 62ch;
+  margin: 4rem 0 3rem;
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 60rem) {
+  /* The line turns and runs down the page. */
+  .route ol {
+    grid-template-columns: 1fr;
+  }
+
+  .route li {
+    padding-bottom: 1.4rem;
+  }
+
+  .route li::before,
+  .route li:last-child::before {
+    top: 0;
+    bottom: 0;
+    left: calc(1.35rem - 3px);
+    right: auto;
+    width: 6px;
+    height: auto;
+  }
+
+  .route li:last-child {
+    padding-bottom: 0;
+  }
+
+  .route li:last-child::before {
+    bottom: calc(100% - 1rem);
+  }
+
+  .route a {
+    grid-template-columns: 2.7rem 1fr;
+    column-gap: 0.9rem;
+    padding-right: 0;
+  }
+
+  .route a > :not(.mark) {
+    grid-column: 2;
+  }
+
+  .mark {
+    grid-row: 1 / span 3;
+  }
+
+  .point .mark {
+    grid-row: 1;
+  }
+
+  .route-name {
+    margin-top: 0;
+  }
+
+  .story,
+  figure,
+  .helps,
+  .nots {
+    grid-column: 1 / -1;
+  }
+
+  figure {
+    border-top: 1px solid var(--line);
+  }
+
+  .nots {
+    border-left: 0;
+  }
+}
+
+@media (max-width: 40rem) {
+  pre {
+    font-size: 0.8rem;
+  }
+
+  .sheet > *,
+  .boxes > div {
+    padding-inline: 0.9rem;
+  }
+
+  .boxes {
+    padding: 0;
+  }
+
+  .boxes > div {
+    grid-column: 1 / -1;
+    border-left: 0;
+  }
+
+  .boxes > div + div {
+    border-top: 1px solid var(--hair);
+  }
+
+  .point p {
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
+  }
+
+  pre {
+    font-size: 0.8125rem;
+  }
+}
+
+@media print {
+  .sheet {
+    break-inside: avoid;
+  }
+}
