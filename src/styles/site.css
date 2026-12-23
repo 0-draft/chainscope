@@ -413,6 +413,10 @@ footer {
 }
 
 @media (max-width: 40rem) {
+  pre {
+    font-size: 0.8rem;
+  }
+
   .sheet > *,
   .boxes > div {
     padding-inline: 0.9rem;
